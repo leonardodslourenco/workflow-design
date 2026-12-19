@@ -1,0 +1,14 @@
+# Local design preview (style tile generated from DESIGN.md)
+design-preview.html
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak

@@ -1,0 +1,66 @@
+---
+name: verify-before-done
+description: >-
+  Deteta e executa automaticamente os comandos de build, linter e testes do
+  projeto, confirma a passagem da ui-visual-audit em marcos de UI, corrige
+  erros ou avisos, atualiza DESIGN_PLAN.md, cria um commit local de checkpoint
+  e apresenta um resumo dos resultados. Ativar sempre que uma fatia visual,
+  funcionalidade ou marco do plano de implementação for concluído; NÃO ativar
+  durante planeamento inicial ou extração de DESIGN.md.
+---
+
+# Verify Before Done
+
+Garante que cada fatia visual, funcionalidade ou marco fica validado por auditoria de UI (quando aplicável), build, linter e testes antes de dar a etapa como concluída.
+
+## Passos Obrigatórios
+
+### 1. Confirmar auditoria visual e detetar comandos do projeto
+
+- Se esta etapa incluiu alterações de interface, confirmar que a skill `ui-visual-audit` já passou com veredito `Aprovado` (caso contrário, executá-la antes de prosseguir).
+- Inspecionar primeiro a secção de contexto em `AGENTS.md` e depois os ficheiros de configuração do repositório para identificar os comandos reais de **build**, **linter/type-check** e **testes**:
+
+| Indicador no Repositório | Build / Type-check | Linter | Testes |
+| :--- | :--- | :--- | :--- |
+| `package.json` | `npm run build` / `tsc --noEmit` | `npm run lint` | `npm test` |
+| `pubspec.yaml` (Flutter/Dart) | `flutter build` / `dart analyze` | `flutter analyze` | `flutter test` |
+| `pyproject.toml` / `pytest.ini` | `mypy .` (se configurado) | `ruff check .` / `flake8` | `pytest` |
+| `pom.xml` | `mvn compile` | `mvn checkstyle:check` (se configurado) | `mvn test` |
+| `build.gradle` / `build.gradle.kts` | `./gradlew build -x test` | `./gradlew check` | `./gradlew test` |
+| `Cargo.toml` | `cargo build` | `cargo clippy` | `cargo test` |
+| `go.mod` | `go build ./...` | `go vet ./...` | `go test ./...` |
+| `Makefile` | alvos `build` / `lint` / `test` definidos no ficheiro | — | — |
+
+- Confirmar sempre os scripts/alvos realmente existentes antes de os correr (ex.: ler `scripts` em `package.json` ou `tool.*` em `pyproject.toml`).
+- Se o projeto ainda não tiver linter ou suite de testes configurada, indicar explicitamente essa lacuna no resumo final em vez de a omitir.
+
+### 2. Executar e corrigir erros ou avisos
+
+1. Executar os comandos detetados no terminal pela ordem: **build/compilação → linter/análise estática → testes**.
+2. Se existir qualquer erro de compilação, teste falhado ou aviso relevante nas alterações feitas:
+   - Diagnosticar a causa raiz (nunca silenciar erros nem apagar testes para forçar sucesso);
+   - Corrigir o código (pedir confirmação prévia se a correção exigir alterar mais de 3 ficheiros em simultâneo, conforme `AGENTS.md`);
+   - **Reexecutar toda a verificação** até que todos os comandos passem sem erros.
+3. Não declarar a etapa como concluída enquanto alguma verificação estiver a falhar.
+
+### 3. Atualizar `DESIGN_PLAN.md`
+
+- Abrir `DESIGN_PLAN.md` na raiz do repositório (se existir).
+- Alterar de `- [ ]` para `- [x]` **apenas** as fatias visuais e itens totalmente implementados e confirmados pela auditoria/testes desta etapa.
+- Manter intactos os restantes itens pendentes. Se uma fatia foi apenas parcialmente concluída, mantê-la como `- [ ]`.
+
+### 4. Criar commit local de checkpoint
+
+- Se o projeto estiver num repositório Git e existirem alterações desta etapa:
+  1. Inspecionar `git status` e fazer `git add` apenas dos ficheiros relevantes da etapa e de `DESIGN_PLAN.md` (**nunca** incluir `.env`, `design-preview.html`, segredos ou ficheiros temporários).
+  2. Criar um commit local em Inglês usando Conventional Commits (ex.: `feat: ...`, `fix: ...`, `style: ...`, `test: ...`, `refactor: ...`).
+  3. **Nunca** executar `git push` automaticamente; o envio para o remoto fica sempre a cargo do pedido explícito do utilizador.
+
+### 5. Apresentar resumo curto de verificação
+
+Fechar a etapa com um resumo objetivo contendo:
+
+- **Ficheiros alterados:** lista breve dos ficheiros criados ou modificados.
+- **Verificações executadas:** estado de `ui-visual-audit` (quando aplicável) e comandos corridos com resultado concreto (ex.: build OK, 0 erros de lint, `14/14` testes passados).
+- **Progresso no plano:** itens marcados como `[x]` em `DESIGN_PLAN.md` (ou indicação de que nenhuma fatia completa foi fechada nesta etapa).
+- **Commit local:** hash curto e mensagem do commit criado (ou indicação se não aplicável).
