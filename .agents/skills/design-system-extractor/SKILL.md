@@ -2,10 +2,11 @@
 name: design-system-extractor
 description: >-
   Extrai um sistema visual concreto para DESIGN.md a partir de capturas de
-  ecrã, rascunhos, links de inspiração ou descrições visuais, gera um style
-  tile interativo em design-preview.html e aguarda aprovação explícita. Ativar
-  quando o utilizador fornecer referências visuais ou definir a direção visual
-  do projeto; NÃO ativar para ajustes pontuais de CSS, bugs ou lógica backend.
+  ecrã, rascunhos, links de inspiração, descrições visuais ou nome/URL de uma
+  marca real (pesquisando a identidade oficial online), gera um style tile
+  interativo em design-preview.html e aguarda aprovação explícita. Ativar
+  quando o utilizador fornecer referências visuais, indicar uma marca ou
+  definir a direção visual; NÃO ativar para ajustes pontuais de CSS ou bugs.
 ---
 
 # Design System Extractor
@@ -15,16 +16,20 @@ Transforma referências visuais ou descrições de produto num sistema visual ve
 ## Regras Fundamentais
 
 - **Zero adjetivos vagos:** proibido descrever o visual com termos subjetivos ("moderno", "limpo", "minimalista", "bonito", "elegante"). Traduzir sempre cada intenção estética em valores numéricos, cores exatas, proporções e regras observáveis.
+- **Fidelidade a marcas reais:** se o projeto for para uma empresa ou marca existente, pesquisar e inspecionar primeiro o website oficial, logótipo, cores e fotografia reais na web — **nunca** inventar paletas "cliché" do setor nem substituir logótipos oficiais por ícones genéricos.
 - **Stack-agnóstico na especificação, concreto no mapeamento:** definir tokens independentes de framework e incluir uma secção curta de mapeamento para a stack declarada em `AGENTS.md` (CSS Variables/Tailwind, Flutter `ThemeData`, React Native `StyleSheet`, etc.).
 - **Gate obrigatório:** nunca criar código de aplicação nesta fase.
 
 ## Passos Obrigatórios
 
-### 1. Analisar referências e alinhar lacunas críticas
+### 1. Recolher e analisar referências reais (anexos + web)
 
-1. Inspecionar integralmente todas as capturas de ecrã, rascunhos, links ou notas fornecidas pelo utilizador.
-2. Identificar sinais visuais objetivos: fundo dominante, elevação de superfícies, contraste texto/fundo, hierarquia tipográfica, densidade de informação, estilo de bordas/sombras, uso de cor de destaque e iconografia.
-3. Se faltar uma decisão estrutural impossível de inferir (ex.: modo claro vs. escuro, densidade compacta vs. espaçosa, stack alvo por preencher em `AGENTS.md`), fazer no máximo **3 perguntas objetivas** com opção recomendada antes de finalizar — ou registar suposições explícitas para validação na aprovação.
+1. **Pesquisa ativa de marca/URL (obrigatório quando aplicável):** se o utilizador mencionar uma empresa, marca, produto existente ou URL (mesmo sem anexar imagens):
+   - Procurar o website oficial e presença online da marca. Quando houver browser disponível (ex.: Antigravity), **abrir o site no browser** para observar visualmente o logótipo real, cores reais, tipografia, slogan e fotografia oficial (produtos, frota, espaço).
+   - Extrair os tokens a partir dessa identidade real (nunca ignorar a marca para usar cores estereotipadas do setor).
+   - Se o ambiente não tiver acesso web/browser ou não existirem referências visuais públicas da marca, **parar e pedir ao utilizador o logótipo ou capturas reais** antes de criar `DESIGN.md`.
+2. **Inspecionar anexos e sinais objetivos:** analisar todas as capturas, rascunhos, links e páginas visitadas para extrair fundo dominante, elevação de superfícies, contraste texto/fundo, hierarquia tipográfica, densidade, estilo de bordas/sombras, fotografia vs. ilustração e iconografia.
+3. **Alinhar lacunas críticas:** se faltar uma decisão estrutural impossível de inferir (ex.: modo claro vs. escuro, densidade compacta vs. espaçosa, stack alvo por preencher em `AGENTS.md`), fazer no máximo **3 perguntas objetivas** com opção recomendada — ou registar suposições explícitas para validação na aprovação.
 
 ### 2. Criar `DESIGN.md` na raiz do repositório
 
@@ -87,6 +92,7 @@ Bloco curto com convenção de implementação dos tokens para a stack em `AGENT
    - Amostra da escala tipográfica real;
    - Demonstração de espaçamentos, raios de borda e sombras;
    - Componentes-base interativos (botões em todos os estados, inputs normal/foco/erro, card de amostra, navegação, badge, skeleton `loading`, estado `empty` e alerta `error`);
+   - Identidade fiel à marca: usar o logótipo e estética fotográfica/visual reais da marca (nunca substituir por ícones inventados nem ilustrações *cartoon* planas quando a marca tiver estética fotográfica, industrial ou editorial);
    - Alternador Light/Dark se `DESIGN.md` definir ambos os temas.
 
 ### 4. Parar e aguardar aprovação explícita
