@@ -27,9 +27,9 @@ Transforma referências visuais ou descrições de produto num sistema visual ve
 1. **Pesquisa ativa de marca/URL (obrigatório quando aplicável):** se o utilizador mencionar uma empresa, marca, produto existente ou URL (mesmo sem anexar imagens):
    - Procurar o website oficial e presença online da marca. Quando houver browser disponível (ex.: Antigravity), **abrir o site no browser** para observar visualmente o logótipo real, cores reais, tipografia, slogan e fotografia oficial (produtos, frota, espaço).
    - Extrair os tokens a partir dessa identidade real (nunca ignorar a marca para usar cores estereotipadas do setor).
-   - Se o ambiente não tiver acesso web/browser ou não existirem referências visuais públicas da marca, **parar e pedir ao utilizador o logótipo ou capturas reais** antes de criar `DESIGN.md`.
+   - Se o ambiente não tiver acesso web/browser, se a pesquisa não encontrar referências fiáveis ou se a identidade continuar ambígua, **parar e pedir ao utilizador contexto sobre o tema, o logótipo ou capturas reais** antes de criar `DESIGN.md`.
 2. **Inspecionar anexos e sinais objetivos:** analisar todas as capturas, rascunhos, links e páginas visitadas para extrair fundo dominante, elevação de superfícies, contraste texto/fundo, hierarquia tipográfica, densidade, estilo de bordas/sombras, fotografia vs. ilustração e iconografia.
-3. **Alinhar lacunas críticas:** se faltar uma decisão estrutural impossível de inferir (ex.: modo claro vs. escuro, densidade compacta vs. espaçosa, stack alvo por preencher em `AGENTS.md`), fazer no máximo **3 perguntas objetivas** com opção recomendada — ou registar suposições explícitas para validação na aprovação.
+3. **Pedir contexto de tema quando faltar informação:** em circunstâncias de falta de contexto visual ou temático (ex.: ideia sem referências, marca sem identidade definida, tema/paleta por esclarecer, modo claro vs. escuro ou stack alvo em falta), **perguntar diretamente ao utilizador** pelo contexto do tema e preferências essenciais (no máximo **3 a 4 perguntas curtas**, com opção recomendada quando útil) antes de gerar `DESIGN.md` — nunca adivinhar à sorte quando o tema não estiver claro.
 
 ### 2. Criar `DESIGN.md` na raiz do repositório
 
