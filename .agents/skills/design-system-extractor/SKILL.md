@@ -17,6 +17,7 @@ Transforma referências visuais ou descrições de produto num sistema visual ve
 
 - **Zero adjetivos vagos:** proibido descrever o visual com termos subjetivos ("moderno", "limpo", "minimalista", "bonito", "elegante"). Traduzir sempre cada intenção estética em valores numéricos, cores exatas, proporções e regras observáveis.
 - **Fidelidade a marcas reais:** se o projeto for para uma empresa ou marca existente, pesquisar e inspecionar primeiro o website oficial, logótipo, cores e fotografia reais na web — **nunca** inventar paletas "cliché" do setor nem substituir logótipos oficiais por ícones genéricos.
+- **Fotografia e realismo (zero SVGs poligonais):** nunca desenhar objetos reais (veículos, pessoas, produtos, cenários) com polígonos/retângulos SVG rudimentares. Usar, por ordem: (1) fotos/logótipos reais da marca ou do utilizador; (2) imagens realistas geradas pela ferramenta de imagem do agente alinhadas a `DESIGN.md` e animadas em camadas; (3) se o ambiente não tiver assets nem gerador de imagens, pedir os ficheiros ao utilizador ou usar um *placeholder* fotográfico claramente sinalizado.
 - **Stack-agnóstico na especificação, concreto no mapeamento:** definir tokens independentes de framework e incluir uma secção curta de mapeamento para a stack declarada em `AGENTS.md` (CSS Variables/Tailwind, Flutter `ThemeData`, React Native `StyleSheet`, etc.).
 - **Gate obrigatório:** nunca criar código de aplicação nesta fase.
 
@@ -92,7 +93,7 @@ Bloco curto com convenção de implementação dos tokens para a stack em `AGENT
    - Amostra da escala tipográfica real;
    - Demonstração de espaçamentos, raios de borda e sombras;
    - Componentes-base interativos (botões em todos os estados, inputs normal/foco/erro, card de amostra, navegação, badge, skeleton `loading`, estado `empty` e alerta `error`);
-   - Identidade fiel à marca: usar o logótipo e estética fotográfica/visual reais da marca (nunca substituir por ícones inventados nem ilustrações *cartoon* planas quando a marca tiver estética fotográfica, industrial ou editorial);
+   - Identidade e media fiéis à marca: usar o logótipo e fotografia reais da marca (ou imagens realistas geradas pelo agente e animadas em camadas — ex.: estrada, luzes e veículo real) — proibido usar ícones inventados ou SVGs geométricos/poligonais rudimentares para representar objetos reais;
    - Alternador Light/Dark se `DESIGN.md` definir ambos os temas.
 
 ### 4. Parar e aguardar aprovação explícita

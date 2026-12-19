@@ -38,6 +38,7 @@ Valida a qualidade visual, estrutural e de acessibilidade de cada fatia de UI an
 #### Pilar 1 — Fidelidade a `DESIGN.md`
 - [ ] **Tokens exatos:** cores, fontes, tamanhos, espaçamentos, raios e sombras provêm dos tokens definidos (sem valores HEX/px arbitrários fora da escala).
 - [ ] **Regras Do / Don't:** nenhum antipadrão listado em `DESIGN.md` foi introduzido (ex.: múltiplos CTAs primários no mesmo bloco, sombras ou gradientes não autorizados).
+- [ ] **Qualidade de assets e media:** logótipos, fotos de produto/frota e cenas animadas usam fotografia real ou imagens realistas coerentes com `DESIGN.md` (nunca SVGs geométricos/poligonais rudimentares ou ícones inventados a substituir marca/fotografia real).
 - [ ] **Consistência de tema:** funciona corretamente no(s) tema(s) declarados (`light`, `dark` ou ambos).
 
 #### Pilar 2 — Responsividade e Layout
