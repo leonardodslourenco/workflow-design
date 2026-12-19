@@ -1,54 +1,51 @@
 ---
 name: codebase-onboarding
 description: >-
-  Mapeia uma base de código existente (arquitetura, pontos de entrada, stack,
-  sistema de estilos/tokens, convenções e comandos reais de build/testes) e
-  sugere o preenchimento de AGENTS.md. Ativar quando o utilizador abrir um
-  repositório existente ou pedir para compreender o projeto; NÃO ativar em
-  repositórios vazios criados do zero nem para edições ou bugs pontuais.
+  Mapeia um projeto de UI/produto existente (arquitetura, stack, sistema de
+  estilos/tokens, fontes, bibliotecas de animação, pasta de assets e comandos
+  reais de dev/build/testes) e sugere o preenchimento de AGENTS.md. Ativar ao
+  abrir um repositório existente com código; NÃO ativar em repositórios vazios
+  nem para edições ou bugs pontuais.
 ---
 
 # Codebase Onboarding
 
-Analisa sistematicamente um repositório já existente para construir um mapa mental fiável antes de planear ou alterar qualquer código.
+Constrói um mapa técnico e visual fiável de um repositório existente antes de planear ou alterar qualquer interface.
 
 ## Passos Obrigatórios
 
 ### 1. Reconhecimento estrutural
 
-Inspecionar o repositório sem ler ficheiros gerados ou dependências (`node_modules/`, `.git/`, `venv/`, `.venv/`, `dist/`, `build/`, `target/`, `__pycache__/`):
+Inspecionar o repositório sem ler dependências nem saídas de build (`node_modules/`, `.git/`, `.next/`, `dist/`, `build/`, `.dart_tool/`, `ios/Pods/`):
 
-1. Listar a árvore de diretórios de topo (2 a 3 níveis) e identificar a organização do projeto.
-2. Ler os manifestos e ficheiros de configuração existentes (`package.json`, `pubspec.yaml`, `pyproject.toml`, `tailwind.config.*`, `tsconfig.json`, `Makefile`, `Dockerfile`, `.env.example`, `.gitignore`).
-3. Consultar o histórico recente (`git log -n 10 --oneline`) para perceber o ritmo e as convenções do repositório.
+1. Listar a árvore de diretórios de topo (2 a 3 níveis) e identificar a organização de páginas/ecrãs, componentes, estilos e media.
+2. Ler manifestos e configurações existentes (`package.json`, `pubspec.yaml`, `tsconfig.json`, `vite.config.*`, `next.config.*`, `tailwind.config.*`, `postcss.config.*`, `.env.example`, `.gitignore`).
+3. Consultar o histórico recente (`git log -n 10 --oneline`) para perceber convenções e ritmo de commits.
 
-### 2. Mapear arquitetura e pontos de entrada
+### 2. Mapear arquitetura de UI, media e estado
 
-Identificar e documentar brevemente:
+Documentar brevemente:
 
-- **Pontos de entrada (entrypoints):** ficheiros principais de arranque (ex.: `main.*`, `app.*`, `index.*`, `cmd/`, `src/`).
-- **Módulos e fluxo de dados:** responsabilidade de cada pasta/camada principal e como os dados fluem entre elas.
-- **Sistema visual e estilos existentes:** biblioteca de componentes/ícones, ficheiros de tema, variáveis CSS, configuração Tailwind ou tokens já presentes (para alinhar com `DESIGN.md`).
-- **Estado, persistência e ambiente:** base de dados, APIs ou variáveis de ambiente necessárias (sem nunca expor valores de `.env` reais).
-- **Suite de testes existente:** framework usada, localização dos testes e nível de cobertura aparente.
+- **Pontos de entrada e rotas:** entrypoints (`main.*`, `app/`, `pages/`, `router`) e principais ecrãs/secções já existentes.
+- **Sistema visual e tokens:** Tailwind (`@theme`/config), variáveis CSS, ficheiros de tema (`ThemeData`, `StyleSheet`), fontes carregadas e biblioteca de componentes/ícones.
+- **Animação e assets:** bibliotecas de movimento presentes (`motion`/`framer-motion`, `gsap`, `lottie`, animações CSS) e pasta real de imagens/logótipos (`public/`, `assets/`).
+- **Dados, ambiente e testes:** integração com APIs/estado, variáveis de ambiente necessárias (sem expor `.env`) e framework de testes configurada.
 
-### 3. Confirmar comandos e convenções reais
+### 3. Confirmar comandos reais
 
-- Extrair os comandos exatos de **instalação, build, execução, linter e testes** a partir dos manifestos reais (nunca inventar comandos).
-- Registar convenções já presentes no código (estrutura de imports, estilo de nomes, tratamento de erros, organização de testes) para manter consistência nas alterações futuras.
+- Extrair os comandos exatos de **instalação, dev server, build, type-check, linter e testes** a partir dos manifestos reais (nunca inventar comandos).
+- Registar convenções de código já adotadas (estrutura de componentes, nomenclatura, imports, padrões de CSS).
 
-### 4. Propor atualização de `AGENTS.md` (sem escrever código)
+### 4. Propor preenchimento de `AGENTS.md` (sem escrever código)
 
 - **Não alterar nem gerar código de aplicação** durante o onboarding.
-- Se `AGENTS.md` tiver campos `[PREENCHER POR PROJETO]`, propor os valores exatos detetados no repositório (plataforma/stack de UI, sistema de estilos, bibliotecas de UI/ícones e comandos de dev/build/lint/testes) e perguntar ao utilizador se pretende aplicá-los.
-- Recordar o gate de `AGENTS.md`: caso ainda não existam `DESIGN.md` e `DESIGN_PLAN.md` aprovados, sugerir avançar com `design-system-extractor` (ou extrair o sistema visual a partir da UI já existente) antes de implementar novas fatias.
+- Propor os valores exatos detetados para os campos `[PREENCHER POR PROJETO]` em `AGENTS.md` e perguntar se o utilizador pretende aplicá-los.
+- Recordar o fluxo de `AGENTS.md`: caso ainda não exista `DESIGN.md` aprovado, sugerir correr `design-system-extractor` (extraindo a identidade da UI/marca atual) antes de criar novas fatias.
 
-### 5. Apresentar resumo de onboarding
+### 5. Apresentar resumo conciso
 
-Entregar um guia conciso em Markdown contendo:
-
-- **Stack e versão detetadas;**
-- **Mapa de pastas e arquitetura** (responsabilidade de cada diretório principal);
-- **Pontos de entrada e fluxo principal;**
-- **Comandos verificados** (instalar, correr, testar, lint);
-- **Pontos de atenção:** lacunas evidentes (ex.: falta de testes, `.env` fora do `.gitignore`, código legado sensível) e proposta de preenchimento para `AGENTS.md`.
+Entregar em Markdown curto:
+- **Stack, versões, fontes e libs de animação/UI detetadas;**
+- **Mapa de pastas** (ecrãs, componentes, estilos e assets);
+- **Comandos verificados** (instalar, dev, build, lint, testar);
+- **Pontos de atenção:** lacunas evidentes (ex.: tokens inconsistentes, imagens sem otimização, falta de linter, `.env` fora do `.gitignore`) e proposta para `AGENTS.md`.

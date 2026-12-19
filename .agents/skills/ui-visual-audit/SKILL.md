@@ -1,67 +1,65 @@
 ---
 name: ui-visual-audit
 description: >-
-  Audita cada ecrã, componente composto ou fatia visual concluída contra
-  DESIGN.md, validando fidelidade de tokens, responsividade, estados (default,
-  hover/focus, disabled, loading, empty, error) e acessibilidade básica antes
-  de verify-before-done. Ativar ao concluir qualquer marco de UI ou quando o
-  utilizador pedir revisão visual; NÃO ativar no planeamento nem em código puro
-  de backend sem interface.
+  Audita cada fatia visual, secção ou ecrã concluído contra DESIGN.md,
+  avaliando impacto visual/composição (craft), carregamento real de media,
+  fidelidade de tokens, responsividade, estados e acessibilidade básica antes
+  de verify-before-done. Ativar ao concluir qualquer marco de UI ou a pedido de
+  revisão visual; NÃO ativar no planeamento nem em código puro sem interface.
 ---
 
 # UI Visual Audit
 
-Valida a qualidade visual, estrutural e de acessibilidade de cada fatia de UI antes de avançar para `verify-before-done` e commit local.
+Garante que cada fatia de UI não cumpre apenas regras técnicas, mas também tem composição forte, media intacta e fidelidade real a `DESIGN.md` antes de avançar para `verify-before-done`.
 
 ## Passos Obrigatórios
 
-### 1. Carregar contrato visual e escopo da fatia
+### 1. Carregar contrato e escopo
 
-1. Ler `DESIGN.md` (tokens, tipografia, espaçamentos, estados e regras *Do / Don't*) e a secção correspondente de `DESIGN_PLAN.md`.
-2. Identificar os ficheiros de UI criados ou modificados nesta fatia (componentes, folhas de estilo, temas, ecrãs).
+1. Ler `DESIGN.md` (tokens, tipografia, movimento, estilo de media e regras *Do/Don't*) e a fatia correspondente em `DESIGN_PLAN.md`.
+2. Identificar os componentes, ecrãs, estilos e assets tocados nesta fatia.
 
-### 2. Escolher o modo de inspeção (Browser real + fallback estático)
+### 2. Executar no modo de inspeção disponível
 
 - **Modo A — Inspeção real no browser (prioritário quando disponível, ex.: Antigravity em projetos Web):**
   1. Confirmar ou arrancar o servidor local de desenvolvimento definido em `AGENTS.md`.
-  2. Abrir o ecrã/fluxo auditado e inspecionar visualmente em pelo menos **3 viewports**:
-     - Mobile (`375x812`)
-     - Tablet (`768x1024`)
-     - Desktop (`1280x800` ou superior)
-  3. Verificar renderização real: ausência de overflow horizontal, alinhamentos, quebras de texto, contraste visual, estados interativos e ausência de erros de consola.
-- **Modo B — Auditoria estática estruturada (fallback obrigatório no GitHub Copilot, apps Mobile nativos sem preview web ou ambientes sem browser):**
-  1. Inspecionar diretamente os ficheiros de estilos, tema, markup/JSX/templates ou widgets Flutter/RN da fatia.
-  2. Indicar explicitamente no relatório final que a auditoria foi feita em **modo estático** (sem captura visual em runtime) para total transparência.
+  2. Abrir o ecrã/fluxo auditado e inspecionar visualmente (incluindo captura/verificação acima da dobra) em **3 viewports**: Mobile (`375x812`), Tablet (`768x1024`) e Desktop (`1280x800+`).
+  3. Verificar em runtime:
+     - **Consola limpa:** zero erros JS/hydration/rede ou 404 de assets;
+     - **Media real carregada:** todas as `<img>` visíveis carregam com sucesso (`naturalWidth > 0`) e sem distorção de proporção;
+     - **Animações e interações:** transições fluidas, sem elementos presos invisíveis (`opacity: 0`) nem *layout shift* brusco.
+- **Modo B — Auditoria estática estruturada (fallback no GitHub Copilot, Mobile nativo sem preview web ou ambientes sem browser):**
+  1. Inspecionar markup/JSX/widgets, folhas de estilo, tokens e caminhos de assets diretamente no código.
+  2. Declarar explicitamente **Modo estático** no relatório final.
 
-### 3. Executar a checklist dos 4 pilares
+### 3. Validar os 5 pilares
 
-#### Pilar 1 — Fidelidade a `DESIGN.md`
-- [ ] **Tokens exatos:** cores, fontes, tamanhos, espaçamentos, raios e sombras provêm dos tokens definidos (sem valores HEX/px arbitrários fora da escala).
-- [ ] **Regras Do / Don't:** nenhum antipadrão listado em `DESIGN.md` foi introduzido (ex.: múltiplos CTAs primários no mesmo bloco, sombras ou gradientes não autorizados).
-- [ ] **Consistência de tema:** funciona corretamente no(s) tema(s) declarados (`light`, `dark` ou ambos).
+#### Pilar 1 — Impacto Visual, Composição e Media (Craft)
+- [ ] **Above-the-fold e hierarquia:** foco principal imediato, contraste nítido entre títulos/corpo e leitura confortável.
+- [ ] **Ritmo e equilíbrio:** espaçamentos proporcionais, ausência de aspeto "template genérico repetitivo" e contraste legível em texto sobre imagem.
+- [ ] **Qualidade de media:** logótipos, fotos e ilustrações carregam sem cortes errados nem distorção e respeitam o estilo do tema (sem SVGs improvisados fora do tema).
 
-#### Pilar 2 — Responsividade e Layout
+#### Pilar 2 — Fidelidade a `DESIGN.md`
+- [ ] **Tokens exatos:** cores, fontes, tamanhos, espaçamentos, raios, sombras e durações provêm de `DESIGN.md` (zero valores mágicos soltos).
+- [ ] **Regras Do / Don't e tema:** nenhum antipadrão introduzido; coerente no(s) tema(s) declarados (`light`, `dark` ou dual).
+
+#### Pilar 3 — Responsividade e Layout
 - [ ] **Zero overflow horizontal** em mobile, tablet e desktop (ou tamanhos de ecrã alvo em mobile).
-- [ ] **Hierarquia preservada:** grelhas, navegação e espaçamentos adaptam-se sem cortes de texto, sobreposições nem elementos esmagados.
-- [ ] **Alvos táteis:** botões e controlos interativos em mobile cumprem área útil mínima (`>= 44x44px`).
+- [ ] **Adaptação limpa:** navegação, grelhas e textos longos adaptam-se sem sobreposições; alvos táteis `>= 44x44px` em mobile.
 
-#### Pilar 3 — Cobertura de Estados
+#### Pilar 4 — Estados
 - [ ] **Interação:** `default`, `hover`, `focus-visible`, `active` e `disabled` claramente diferenciados.
-- [ ] **Dados:** estados `loading` (skeleton/indicador coerente), `empty` (mensagem clara + ação) e `error` (mensagem útil + recuperação/retry) implementados quando o ecrã consome dados ou submete formulários.
-- [ ] **Conteúdo extremo:** textos longos, números grandes ou listas extensas truncam ou quebram linha com elegância.
+- [ ] **Fluxos dinâmicos e formulários:** `loading`, `empty` e `error` (com recuperação clara) presentes onde existem dados assíncronos ou formulários.
 
-#### Pilar 4 — Acessibilidade Básica (A11y)
-- [ ] **Contraste:** texto normal e ícones funcionais cumprem o contraste definido em `DESIGN.md` (referência WCAG AA: `>= 4.5:1` texto normal, `>= 3:1` texto grande/componentes).
-- [ ] **Semântica e labels:** landmarks/headings hierárquicos (`h1` único), inputs associados a `<label>` (ou equivalente nativo), botões só com ícone com `aria-label`/tooltip acessível e imagens com `alt`.
-- [ ] **Teclado e movimento:** elementos interativos acessíveis por teclado com anel de foco visível; animações respeitam `prefers-reduced-motion` (quando aplicável).
+#### Pilar 5 — Acessibilidade Básica (A11y)
+- [ ] **Contraste e semântica:** contraste conforme `DESIGN.md` (ref. WCAG AA), headings hierárquicos (`h1` único), `<label>` em inputs, `aria-label` em botões só com ícone e `alt` em imagens.
+- [ ] **Teclado e movimento:** navegação por teclado com foco visível e respeito por `prefers-reduced-motion`.
 
-### 4. Corrigir bloqueios e reportar veredito
+### 4. Corrigir desvios e emitir veredito
 
-1. Se existirem desvios bloqueantes (tokens errados, overflow, estados omissos, falhas de contraste ou falta de labels):
-   - Corrigir antes de fechar a fatia (respeitando o limite de 3 ficheiros de `AGENTS.md`: apresentar plano curto e pedir confirmação se a correção exigir alterar mais de 3 ficheiros em simultâneo);
-   - Revalidar os pontos corrigidos.
-2. Apresentar um **Relatório de Auditoria Visual** conciso contendo:
-   - **Modo usado:** `Browser real (3 viewports)` ou `Estático (código/tokens)`;
-   - **Estado dos 4 pilares:** Fidelidade `DESIGN.md`, Responsividade, Estados e A11y (`OK` ou lista curta de ajustes feitos/pendentes);
+1. Corrigir desvios bloqueantes (erros de consola, imagens partidas, overflow, tokens errados, falhas graves de composição/contraste) e revalidar. Se a correção exigir alterar mais de 3 ficheiros fora da fatia aprovada, pedir confirmação prévia (conforme `AGENTS.md`).
+2. Apresentar **Relatório de Auditoria Visual** conciso:
+   - **Modo:** `Browser real (3 viewports)` ou `Estático (código/tokens)`;
+   - **Resultado dos 5 pilares:** Craft/Media, Fidelidade `DESIGN.md`, Responsividade, Estados e A11y (`OK` ou ajustes aplicados/pendentes);
    - **Veredito:** `Aprovado — pronto para verify-before-done` ou `Bloqueado — correções pendentes`.
-3. Com veredito `Aprovado`, encaminhar imediatamente para a skill `verify-before-done`.
+3. Com veredito `Aprovado`, encaminhar para `verify-before-done` (ou continuar para a fatia seguinte se o utilizador estiver em ciclo rápido de prototipagem).

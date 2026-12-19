@@ -1,66 +1,60 @@
 ---
 name: verify-before-done
 description: >-
-  Deteta e executa automaticamente os comandos de build, linter e testes do
-  projeto, confirma a passagem da ui-visual-audit em marcos de UI, corrige
-  erros ou avisos, atualiza DESIGN_PLAN.md, cria um commit local de checkpoint
-  e apresenta um resumo dos resultados. Ativar sempre que uma fatia visual,
-  funcionalidade ou marco do plano de implementação for concluído; NÃO ativar
-  durante planeamento inicial ou extração de DESIGN.md.
+  Confirma a passagem de ui-visual-audit em marcos de UI, deteta e executa os
+  comandos reais de build, type-check, linter e testes (Web e Mobile), corrige
+  erros, atualiza DESIGN_PLAN.md, garante branch dedicada com commit local de
+  checkpoint e propõe push/PR após confirmação. Ativar ao concluir um marco ou
+  fatia entregável; NÃO ativar durante planeamento inicial, extração de
+  DESIGN.md ou micro-ajustes intermédios a meio de uma fatia.
 ---
 
 # Verify Before Done
 
-Garante que cada fatia visual, funcionalidade ou marco fica validado por auditoria de UI (quando aplicável), build, linter e testes antes de dar a etapa como concluída.
+Garante que cada marco ou fatia entregável fica validado visual e tecnicamente antes de ser dado por concluído.
 
 ## Passos Obrigatórios
 
-### 1. Confirmar auditoria visual e detetar comandos do projeto
+### 1. Confirmar auditoria visual e detetar comandos de UI/Mobile
 
-- Se esta etapa incluiu alterações de interface, confirmar que a skill `ui-visual-audit` já passou com veredito `Aprovado` (caso contrário, executá-la antes de prosseguir).
-- Inspecionar primeiro a secção de contexto em `AGENTS.md` e depois os ficheiros de configuração do repositório para identificar os comandos reais de **build**, **linter/type-check** e **testes**:
+- Se a etapa incluiu alterações de interface, confirmar que `ui-visual-audit` passou com veredito `Aprovado` (caso contrário, executá-la primeiro).
+- Ler a secção de contexto em `AGENTS.md` e os manifestos do repositório para identificar os comandos reais de **build/type-check**, **linter** e **testes**:
 
 | Indicador no Repositório | Build / Type-check | Linter | Testes |
 | :--- | :--- | :--- | :--- |
-| `package.json` | `npm run build` / `tsc --noEmit` | `npm run lint` | `npm test` |
+| `package.json` (Vite/Next/Astro/Vue/Svelte/RN) | `npm run build` / `npx tsc --noEmit` | `npm run lint` / `biome check` | `npm test` / `npx playwright test` |
 | `pubspec.yaml` (Flutter/Dart) | `flutter build` / `dart analyze` | `flutter analyze` | `flutter test` |
-| `pyproject.toml` / `pytest.ini` | `mypy .` (se configurado) | `ruff check .` / `flake8` | `pytest` |
-| `pom.xml` | `mvn compile` | `mvn checkstyle:check` (se configurado) | `mvn test` |
-| `build.gradle` / `build.gradle.kts` | `./gradlew build -x test` | `./gradlew check` | `./gradlew test` |
-| `Cargo.toml` | `cargo build` | `cargo clippy` | `cargo test` |
-| `go.mod` | `go build ./...` | `go vet ./...` | `go test ./...` |
-| `Makefile` | alvos `build` / `lint` / `test` definidos no ficheiro | — | — |
+| HTML/CSS/JS estático (sem bundler) | Validação de assets/links e consola | ESLint/Stylelint (se configurado) | Inspeção no browser (`ui-visual-audit`) |
 
-- Confirmar sempre os scripts/alvos realmente existentes antes de os correr (ex.: ler `scripts` em `package.json` ou `tool.*` em `pyproject.toml`).
-- Se o projeto ainda não tiver linter ou suite de testes configurada, indicar explicitamente essa lacuna no resumo final em vez de a omitir.
+- Confirmar sempre os scripts realmente existentes (ex.: `scripts` em `package.json`) — nunca inventar comandos.
+- Se não houver linter ou suite de testes configurada, indicar explicitamente essa lacuna no resumo final.
 
 ### 2. Executar e corrigir erros ou avisos
 
-1. Executar os comandos detetados no terminal pela ordem: **build/compilação → linter/análise estática → testes**.
-2. Se existir qualquer erro de compilação, teste falhado ou aviso relevante nas alterações feitas:
-   - Diagnosticar a causa raiz (nunca silenciar erros nem apagar testes para forçar sucesso);
-   - Corrigir o código (pedir confirmação prévia se a correção exigir alterar mais de 3 ficheiros em simultâneo, conforme `AGENTS.md`);
-   - **Reexecutar toda a verificação** até que todos os comandos passem sem erros.
-3. Não declarar a etapa como concluída enquanto alguma verificação estiver a falhar.
+1. Correr os comandos detetados pela ordem: **type-check/build → linter → testes**.
+2. Se existir qualquer erro de compilação, tipagem, lint ou teste falhado:
+   - Diagnosticar a causa raiz (nunca silenciar regras nem apagar testes para forçar sucesso);
+   - Corrigir o código (pedir confirmação prévia se a correção exigir alterar mais de 3 ficheiros fora da fatia aprovada, conforme `AGENTS.md`);
+   - **Reexecutar toda a verificação** até passar sem erros.
+3. Não declarar o marco concluído enquanto alguma verificação estiver a falhar.
 
 ### 3. Atualizar `DESIGN_PLAN.md`
 
-- Abrir `DESIGN_PLAN.md` na raiz do repositório (se existir).
-- Alterar de `- [ ]` para `- [x]` **apenas** as fatias visuais e itens totalmente implementados e confirmados pela auditoria/testes desta etapa.
-- Manter intactos os restantes itens pendentes. Se uma fatia foi apenas parcialmente concluída, mantê-la como `- [ ]`.
+- Abrir `DESIGN_PLAN.md` na raiz (se existir).
+- Marcar `- [x]` **apenas** nas fatias totalmente implementadas e confirmadas nesta etapa; manter itens parciais como `- [ ]`.
 
-### 4. Criar commit local de checkpoint
+### 4. Garantir branch dedicada e criar commit local de checkpoint
 
-- Se o projeto estiver num repositório Git e existirem alterações desta etapa:
-  1. Inspecionar `git status` e fazer `git add` apenas dos ficheiros relevantes da etapa e de `DESIGN_PLAN.md` (**nunca** incluir `.env`, `design-preview.html`, segredos ou ficheiros temporários).
-  2. Criar um commit local em Inglês usando Conventional Commits (ex.: `feat: ...`, `fix: ...`, `style: ...`, `test: ...`, `refactor: ...`).
-  3. **Nunca** executar `git push` automaticamente; o envio para o remoto fica sempre a cargo do pedido explícito do utilizador.
+- Se o projeto estiver num repositório Git e existirem alterações prontas:
+  1. Verificar a branch atual (`git branch --show-current`): **nunca** commitar diretamente em `main`/`master`; se estiver numa delas, criar primeiro uma branch dedicada (`feat/<nome>`, `fix/<nome>`, `refactor/<nome>` ou `docs/<nome>`).
+  2. Inspecionar `git status` e fazer `git add` apenas dos ficheiros da etapa e de `DESIGN_PLAN.md` (**nunca** incluir `.env*`, `design-preview.html`, segredos ou ficheiros temporários).
+  3. Criar um commit local em Inglês usando Conventional Commits (`feat: ...`, `fix: ...`, `style: ...`, `refactor: ...`).
+  4. **Nunca** executar `git push` nem `gh pr create` automaticamente; aguardar confirmação explícita do utilizador.
 
-### 5. Apresentar resumo curto de verificação
-
-Fechar a etapa com um resumo objetivo contendo:
+### 5. Apresentar resumo curto e propor push/PR
 
 - **Ficheiros alterados:** lista breve dos ficheiros criados ou modificados.
-- **Verificações executadas:** estado de `ui-visual-audit` (quando aplicável) e comandos corridos com resultado concreto (ex.: build OK, 0 erros de lint, `14/14` testes passados).
-- **Progresso no plano:** itens marcados como `[x]` em `DESIGN_PLAN.md` (ou indicação de que nenhuma fatia completa foi fechada nesta etapa).
-- **Commit local:** hash curto e mensagem do commit criado (ou indicação se não aplicável).
+- **Verificações executadas:** estado de `ui-visual-audit` e comandos corridos com resultado real (ex.: `tsc` OK, build OK, 0 erros de lint, `8/8` testes passados).
+- **Progresso no plano:** itens marcados `[x]` em `DESIGN_PLAN.md`.
+- **Branch e commit local:** nome da branch, hash curto e mensagem do commit criado.
+- **Proposta de PR:** sugerir o título do PR e perguntar explicitamente ao utilizador se pode executar `git push -u origin <branch>` e `gh pr create --base main`.
