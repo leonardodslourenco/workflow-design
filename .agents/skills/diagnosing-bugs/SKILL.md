@@ -15,10 +15,11 @@ Resolve bugs visuais e de lógica com reprodução concreta em vez de tentativas
 
 ## Passos Obrigatórios
 
-### 1. Reproduzir o bug de forma determinística
+### 1. Garantir branch dedicada e reproduzir o bug
 
-Antes de alterar código, confirmar exatamente como o erro ocorre:
+Antes de alterar código ou criar testes de reprodução:
 
+0. **Branch dedicada obrigatória:** confirmar que a branch ativa não é `main`/`master` e criar/usar `fix/<descricao>` a partir de `main` atualizado (conforme `AGENTS.md`).
 1. **Bugs visuais / UI / Frontend:**
    - Identificar rota/ecrã, viewport (ex.: `375px`, `768px`, `1280px`), tema (`light`/`dark`) e interação exata que dispara o problema;
    - Verificar consola do browser (erros JS, hydration mismatch, 404 de assets/fontes), estilos computados (`overflow`, `z-index`/stacking context, `position`, `aspect-ratio`) e estados de animação (`opacity: 0` preso, *layout shift*).
@@ -38,9 +39,8 @@ Antes de alterar código, confirmar exatamente como o erro ocorre:
 1. Aplicar a correção mínima na causa raiz respeitando os tokens de `DESIGN.md` (se a correção exigir tocar em mais de 3 ficheiros fora de uma fatia planeada, apresentar plano curto e confirmar antes, conforme `AGENTS.md`).
 2. Remover todos os `console.log`, estilos de debug (`border: 1px solid red`), breakpoints ou scripts temporários.
 
-### 4. Validar e registar commit local
+### 4. Validar correção e delegar o fecho
 
-1. Confirmar que o cenário do passo 1 está resolvido (revalidar visualmente no viewport afetado para bugs de UI; adicionar teste de regressão para bugs de lógica/estado).
-2. Correr type-check/build, linter e testes relevantes para garantir zero regressões.
-3. Se estiver num repositório Git e tudo estiver verde, fazer stage apenas dos ficheiros da correção (nunca `.env*` ou `design-preview.html`) e criar commit local em Inglês (`fix: ...`). **Nunca** fazer `git push` automaticamente.
-4. Apresentar resumo curto com: **causa raiz**, **correção aplicada** (ficheiros e hash do commit) e **validação executada**.
+1. Confirmar que o cenário do passo 1 está resolvido (revalidar visualmente no viewport afetado para bugs de UI; manter teste de regressão para bugs de lógica/estado).
+2. Registar de forma curta a **causa raiz** e a **correção aplicada**.
+3. Delegar o fecho completo para **`ui-visual-audit`** (sempre que houver impacto na UI) e, de seguida, **`verify-before-done`** para build/lint/testes, commit local em `fix/<descricao>` e proposta de push/PR.

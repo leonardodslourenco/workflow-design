@@ -80,8 +80,9 @@ Bloco curto com convenção de tokens para a stack em `AGENTS.md` (`@theme`/CSS 
 2. Gerar `design-preview.html` autocontido na raiz que mostre a **vibe real do produto**, não apenas quadrados de cor:
    - **Bloco 1 — Mini-Hero real + 1 secção-chave:** composição real acima da dobra com logótipo/marca, tipografia, CTA, assets/imagens coerentes com o tema e demonstração funcional das animações previstas (respeitando `prefers-reduced-motion`);
    - **Bloco 2 — Tokens visuais:** swatches com HEX/contraste, escala tipográfica, raios/sombras e componentes-base interativos (botões, input normal/foco/erro e estados relevantes).
+3. Em ambientes remotos onde o utilizador não consiga abrir o ficheiro local no browser, disponibilizar também o preview como artefacto/preview HTML.
 
 ### 4. Parar e aguardar aprovação explícita
 
-- Apresentar um resumo curto dos tokens e assets recolhidos, indicar como abrir `design-preview.html` no browser e sugerir valores para `[PREENCHER POR PROJETO]` em `AGENTS.md`.
+- Apresentar um resumo curto dos tokens e assets recolhidos, indicar como abrir `design-preview.html` no browser (ou apontar o artefacto/preview HTML em ambientes remotos) e sugerir valores para `[PREENCHER POR PROJETO]` em `AGENTS.md`.
 - Pedir aprovação explícita de `DESIGN.md` + `design-preview.html` antes de avançar para `design-planner`.

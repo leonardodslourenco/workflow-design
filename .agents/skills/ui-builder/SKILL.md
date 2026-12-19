@@ -16,7 +16,7 @@ Traduz `DESIGN.md` e `DESIGN_PLAN.md` em interface real com qualidade de produç
 
 ### 1. Carregar contrato e preparar fundação (antes do primeiro ecrã)
 
-1. Confirmar que `DESIGN.md` e `DESIGN_PLAN.md` existem e estão aprovados (conforme `AGENTS.md`).
+1. Confirmar que `DESIGN.md` e `DESIGN_PLAN.md` existem e estão aprovados e que a branch ativa é dedicada (`feat/<nome>` ou `fix/<nome>`, nunca `main`/`master`), conforme `AGENTS.md`.
 2. Ler a fatia alvo em `DESIGN_PLAN.md` e os tokens, regras *Do/Don't* e diretrizes de media/movimento em `DESIGN.md`.
 3. No **Marco 0**, criar primeiro a camada real de tokens (ex.: variáveis CSS / `@theme` Tailwind / `ThemeData` Flutter / constantes RN), carregar as fontes reais definidas e confirmar que todos os assets necessários existem na pasta de media do projeto (sem links partidos nem placeholders improvisados).
 
